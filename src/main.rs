@@ -1,4 +1,5 @@
 // rowscan prototype entry point (the CSV query engine).
+// prototype entry point for rowscan
 mod words;
 
 fn greet(name: &str) -> String {
