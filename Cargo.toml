@@ -2,8 +2,14 @@
 name = "sifr-query"
 version = "0.1.0"
 edition = "2021"
-description = "Zero-dependency streaming CSV query engine — filter, select, aggregate"
+authors = ["Mohamed Salahy"]
+description = "Zero-dependency streaming CSV query engine with filter, select, group-by and top-N"
 license = "MIT"
+readme = "README.md"
+repository = "https://github.com/Sifr-Dev/rowscan"
+homepage = "https://github.com/Sifr-Dev/rowscan"
+keywords = ["csv", "query", "streaming", "group-by", "cli"]
+categories = ["command-line-utilities", "text-processing"]
 
 [package.metadata.release]
 pre-release = "0.x: minor versions may change the CLI/output contract; patch versions fix defects without intentional contract changes"
