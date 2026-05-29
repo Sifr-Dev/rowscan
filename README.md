@@ -4,6 +4,14 @@
 
 # rowscan
 
+```text
+████   ███  █   █  ████  ████  ███  █   █
+█   █ █   █ █   █ █     █     █   █ ██  █
+████  █   █ █ █ █  ███  █     █████ █ █ █
+█  █  █   █ ██ ██     █ █     █   █ █  ██
+█   █  ███  █   █ ████   ████ █   █ █   █
+```
+
 **Zero-dependency streaming CSV query engine: filter, select, group-by and top-N.**
 
 <p>
@@ -37,7 +45,7 @@ The binary is `./target/release/sifr-query`, and `cargo install --path .` puts
 it on `PATH` as `sifr-query`. The crate and the command are both named
 `sifr-query`; the repository is called rowscan.
 
-## Quick start
+## Run it
 
 Put this in `data.csv`:
 
