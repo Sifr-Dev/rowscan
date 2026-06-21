@@ -7,9 +7,9 @@ description = "Zero-dependency streaming CSV query engine with filter, select, g
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/Sifr-Dev/rowscan"
-homepage = "https://github.com/Sifr-Dev/rowscan"
 keywords = ["csv", "query", "streaming", "group-by", "cli"]
 categories = ["command-line-utilities", "text-processing"]
+exclude = ["/.github", "/project.json", "/rust-toolchain.toml"]
 
 [package.metadata.release]
 pre-release = "0.x: minor versions may change the CLI/output contract; patch versions fix defects without intentional contract changes"
