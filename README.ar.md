@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="rowscan — محرّك استعلام CSV تدفقي" width="100%">
+<img src="assets/banner.svg" alt="rowscan: محرّك استعلام CSV تدفقي" width="100%">
 
 # rowscan
 
@@ -119,7 +119,7 @@ $ ./target/release/sifr-query data.csv filter country = ke group-by plan count -
 ## الأداء
 
 على مليون صف (19 ميبيبايت) يستغرق الاستعلام نحو 0.2 ثانية ويستهلك 2.2 ميغابايت.
-الجهاز والطريقة والمقارنة مع وحدة `csv` في Python في
+العتاد والطريقة والمقارنة مع وحدة `csv` في Python في
 [docs/benchmarks.md](docs/benchmarks.md).
 
 ## ما لا يفعله
