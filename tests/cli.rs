@@ -32,6 +32,19 @@ fn assert_failure(args: &[&str], input: &[u8], message: &str) {
 }
 
 #[test]
+fn help_and_version_exit_zero() {
+    let help = run(&["--help"], b"");
+    assert_eq!(help.status.code(), Some(0));
+    assert!(String::from_utf8_lossy(&help.stdout).contains("group-by <column> <aggregate>"));
+    assert!(help.stderr.is_empty());
+
+    let version = run(&["--version"], b"");
+    assert_eq!(version.status.code(), Some(0));
+    assert_eq!(version.stdout, b"sifr-query 0.1.0\n");
+    assert!(version.stderr.is_empty());
+}
+
+#[test]
 fn malformed_empty_ragged_and_numeric_inputs_exit_two() {
     assert_failure(&[], b"a,b\n\"unterminated,1\n", "unterminated quoted field");
     assert_failure(&[], b"a,b\n\"closed\"junk,1\n", "expected a comma");
