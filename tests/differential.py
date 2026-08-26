@@ -178,5 +178,5 @@ for index in range(150):
     assert decoded[0] == expected[0], (index, decoded[0], expected[0])
     assert decoded[2:] == expected[1:], (index, decoded[2:], expected[1:])
 
-print(f"Python csv differential: 700 parser fixtures, 100 filter/top/group "
+print(f"Python csv differential: 600 parser fixtures, 100 filter/top/group "
       f"fixtures, and 150 markdown fixtures passed (seed {SEED:#x})")
