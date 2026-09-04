@@ -33,6 +33,8 @@ of encoded input per record**, and **16,384 columns**. Record accounting
 includes quote and delimiter bytes but excludes the record terminator. Limits
 are intentionally fixed in the CLI. Library callers can select explicit limits.
 Exceeding one is an error; the parser never switches to an unbounded buffer.
+The full list of numeric, memory and structural limits is in
+[limits.md](limits.md).
 
 Malformed CSV, invalid UTF-8, invalid arguments, unknown columns/operators,
 structural mismatches, numeric errors, and file/I/O errors produce a diagnostic
@@ -43,11 +45,15 @@ streamed before a late error is not retracted. Closed stdout (EPIPE, as with
 ## Commands and ordering
 
 Stages run left to right; header resolution also follows that order. `count`
-must be last and may occur once. `--markdown` may occur anywhere.
+must be last and may occur once. `--markdown` may occur anywhere. `-h` or
+`--help` prints usage to stdout and exits 0; `-V` or `--version` prints
+`sifr-query <version>` to stdout and exits 0. Both flags short-circuit before
+any input is read.
 
 - `filter col = value` and `!=` compare as finite `f64` values when both sides
-  parse as such; otherwise they compare the original strings exactly.
-  `contains` is a case-sensitive substring test.
+  parse as such; otherwise they compare the original strings exactly. Values
+  are not case-folded, so `ke` and `KE` are different text. `contains` is a
+  case-sensitive substring test.
 - `filter col >|>=|<|<= value` requires both operands to be finite `f64`
   values. Invalid, NaN, infinite, and overflowing numeric spellings are errors
   when an ordered comparison is evaluated; an invalid RHS is rejected up front.
@@ -85,6 +91,7 @@ order; `O(g)` memory for `g` distinct groups is unavoidable in this design.
 Consequently the process is **not constant-memory** for high-cardinality groups
 or a user-selected huge `n`; those sizes and normal allocator overhead must fit
 in available memory. A malformed huge field cannot force unlimited allocation.
+Measured memory and the per-stage table are in [limits.md](limits.md).
 
 The streaming test drives 250,000 rows through filter/top under a hard 64 MiB
 address-space limit. This is a regression bound for that pipeline, not a promise
@@ -93,6 +100,7 @@ that arbitrary queries fit in 64 MiB.
 ## Deliberate non-features
 
 No alternate delimiters, comments, type inference, encoding conversion, joins,
-SQL parser, persistence, parallel execution, or implicit numeric/string
-normalization. Input records are not silently repaired or skipped (except empty
-physical lines). Invalid input fails rather than being normalized.
+nested or repeated field types, SQL parser, persistence, parallel execution, or
+implicit numeric/string normalization. Every field is a string until a numeric
+stage parses it. Input records are not silently repaired or skipped (except
+empty physical lines). Invalid input fails rather than being normalized.
