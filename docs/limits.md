@@ -32,10 +32,10 @@ within the record limit.
 
 ## Memory
 
-The measured peak resident set is about 2.3 MB for the release binary on both a
-20 MB file and a 1.6 GB file. See [benchmarks.md](benchmarks.md) for the runs.
-That figure covers the process, the reader buffer and one logical record. The
-memory cost of a query depends on the stages it contains:
+The measured peak resident set is between 2.3 and 2.5 MB for the release binary
+on both a 20 MB file and a 1.6 GB file. See [benchmarks.md](benchmarks.md) for
+the runs. That figure covers the process, the reader buffer and one logical
+record. The memory cost of a query depends on the stages it contains:
 
 | Stage | Memory held |
 |---|---|
@@ -49,8 +49,8 @@ memory cost of a query depends on the stages it contains:
 millions of distinct values produces millions of entries in a `BTreeMap`. The
 same is true for `top` with a large `n`, because the stage keeps n full rows to
 emit them later. Both are user-controlled. Filtering, selecting and counting
-are the constant-memory operations, and they stay near 2.3 MB regardless of
-input size.
+are the constant-memory operations, and they stay between 2.3 and 2.5 MB
+regardless of input size.
 
 The 64 MiB address-space regression test in `tests/cli.rs` drives 250,000 rows
 through `filter` and `top 8`. It is a regression bound for that pipeline, not a

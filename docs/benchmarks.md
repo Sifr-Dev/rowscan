@@ -86,9 +86,9 @@ naive whole-file read raised MemoryError under a 1 GiB address-space cap
 elapsed=0.01 s peak_rss=9264 KB
 ```
 
-`sifr-query` runs four queries over the whole file with a 2.3 MB peak. The
-comparison is not that Python is slow at CSV; it is that materializing the file
-is a different memory class from streaming it.
+`sifr-query` runs four queries over the whole file with a peak under 2.5 MB.
+The comparison is not that Python is slow at CSV; it is that materializing the
+file is a different memory class from streaming it.
 
 For a streaming baseline, Python's `csv.DictReader` counting the same column on
 `small.csv` took a median 1.18 s and at most 10.3 MB across six runs, against
