@@ -51,9 +51,9 @@ team,20281665
 
 ## The memory claim, checked against a naive reader
 
-The file is large enough that holding all of it does not fit comfortably. On the
-same host, under a hard 1 GiB address-space limit, a Python program that
-materializes every row fails before it reads 5 percent of the file:
+The file is large enough that holding all of it in memory is not comfortable.
+On the same host, under a hard 1 GiB address-space limit, a Python program that
+materializes every row fails after 4.3 percent of the rows:
 
 ```console
 $ /usr/bin/time -f "elapsed=%e s peak_rss=%M KB" python3 - <<'PY'
