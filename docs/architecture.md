@@ -120,7 +120,7 @@ cargo build --release --locked
 ./target/release/sifr-query --version
 ```
 
-To install the binary on `PATH`:
+To install the binary into Cargo's bin directory, normally `~/.cargo/bin`:
 
 ```sh
 cargo install --path . --locked
