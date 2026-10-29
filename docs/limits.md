@@ -33,8 +33,8 @@ within the record limit.
 ## Memory
 
 The measured peak resident set is between 2.3 and 2.5 MB for the release binary
-on both a 20 MB file and a 1.6 GB file. See [benchmarks.md](benchmarks.md) for
-the runs. That figure covers the process, the reader buffer and one logical
+on both a 20.2 MB file and a 1.61 GB file. See [benchmarks.md](benchmarks.md)
+for the runs. That figure covers the process, the reader buffer and one logical
 record. The memory cost of a query depends on the stages it contains:
 
 | Stage | Memory held |
