@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="rowscan: streaming CSV query engine" width="100%">
-
 # rowscan
+
+<p align="center"><img src="assets/brand/product.svg" alt="rowscan" width="64" height="64"></p>
 
 ```text
 ████   ███  █   █  ████  ████  ███  █   █
@@ -259,13 +259,8 @@ rules are in [docs/contract.md](docs/contract.md), the design in
 [docs/architecture.md](docs/architecture.md), and the limits in
 [docs/limits.md](docs/limits.md).
 
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/rowscan/">rowscan</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Mohamed Salahy.
-
----
-
-<p align="center">
-  <img src="assets/mark.svg" alt="Sifr mark" width="40" height="40"><br>
-  <a href="README.ar.md">العربية</a>
-</p>
