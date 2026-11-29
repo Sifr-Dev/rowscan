@@ -19,6 +19,8 @@
 > rowscan answers a question about a CSV file in one
 > streaming pass, with no dataframe library and no type guessing.
 
+<p align="center"><a href="README.ar.md">العربية</a> · <strong>English</strong></p>
+
 ## What it is
 
 This is a CSV query tool written against the Rust standard library. It reads a
@@ -167,3 +169,10 @@ not installed for this run.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <img src="assets/negative-mark.svg" alt="Negative mark" width="40" height="40"><br>
+  Part of the <strong>Negative</strong> portfolio · <a href="README.ar.md">العربية</a>
+</p>
