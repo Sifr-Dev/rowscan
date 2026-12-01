@@ -112,7 +112,7 @@ $ ./target/release/sifr-query data.csv filter country = ke group-by plan count -
 
 على مليون صف (19 ميبيبايت) يستغرق الاستعلام نحو 0.2 ثانية ويستهلك 2.2 ميغابايت.
 الجهاز والطريقة والمقارنة مع وحدة `csv` في Python في
-[docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+[docs/benchmarks.md](docs/benchmarks.md).
 
 ## ما لا يفعله
 
@@ -137,7 +137,7 @@ python3 tests/differential.py target/release/sifr-query
 24 اختبار Cargo، ومقارنة عشوائية مع وحدة `csv` في Python (700 حالة محلّل، و100
 حالة filter/top/group، و150 حالة Markdown)، وإعادة تشغيل 5,000 مدخل عشوائي
 للانحدار، وكلها تعمل في CI. السجل الكامل في
-[docs/VERIFICATION.md](docs/VERIFICATION.md)، وقواعد الإدخال والأرقام والذاكرة في
+[docs/verification.md](docs/verification.md)، وقواعد الإدخال والأرقام والذاكرة في
 [docs/contract.md](docs/contract.md).
 
 ## الترخيص

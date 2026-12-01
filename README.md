@@ -116,7 +116,7 @@ names match ASCII case-insensitively, and duplicate headers use the first match.
 
 On 1,000,000 rows (19 MiB) a query takes about 0.2 seconds and 2.2 MB of memory.
 Hardware, method and the comparison with Python's `csv` module are in
-[docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+[docs/benchmarks.md](docs/benchmarks.md).
 
 ## What it does not do
 
@@ -141,7 +141,7 @@ python3 tests/differential.py target/release/sifr-query
 24 Cargo tests, a randomized comparison against Python's `csv` module (700
 parser fixtures, 100 filter/top/group fixtures, 150 Markdown fixtures) and a
 5,000-case fuzz regression replay run in CI. The full record is in
-[docs/VERIFICATION.md](docs/VERIFICATION.md); the input grammar, numeric rules
+[docs/verification.md](docs/verification.md); the input grammar, numeric rules
 and memory behaviour are in [docs/contract.md](docs/contract.md).
 
 ## License
