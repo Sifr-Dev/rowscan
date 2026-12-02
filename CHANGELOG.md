@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add `--help`/`-h` and `--version`/`-V`, both exiting 0 without reading input.
+- Document measured memory and throughput on a 1.50 GiB, 81,100,000-row file,
+  including the comparison with a materializing reader under a 1 GiB limit.
+- Replace the internal development notes with `docs/architecture.md` and add
+  `docs/limits.md` as the single list of input, memory and numeric limits.
 - Fix Markdown table corruption for fields containing a backslash: the writer
   escaped `|` without escaping the backslash that precedes it, so a field such as
   `c\|d` emitted `\\|`, which a GFM renderer decodes as a literal backslash plus a
