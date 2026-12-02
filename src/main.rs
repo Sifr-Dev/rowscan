@@ -1,4 +1,4 @@
-//! sifr-query — zero-dependency streaming CSV query tool.
+//! sifr-query: zero-dependency streaming CSV query tool.
 //!
 //!   sifr-query [file.csv] [COMMAND]...
 //!   commands: filter <col> <op> <val>   (ops: =, !=, >, >=, <, <=, contains)
