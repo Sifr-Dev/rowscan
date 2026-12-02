@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="rowscan: محرّك استعلامات CSV تدفّقي" width="100%">
-
 # rowscan
+
+<p align="center"><img src="assets/brand/product.svg" alt="rowscan" width="64" height="64"></p>
 
 ```text
 ████   ███  █   █  ████  ████  ███  █   █
@@ -250,15 +250,10 @@ python3 tests/differential.py target/release/sifr-query
 [docs/architecture.md](docs/architecture.md)، والحدود في
 [docs/limits.md](docs/limits.md).
 
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/rowscan/">rowscan</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
+
 ## الترخيص
 
 MIT، انظر [LICENSE](LICENSE). حقوق النشر (c) 2026 Mohamed Salahy.
-
----
-
-<p align="center">
-  <img src="assets/mark.svg" alt="علامة Sifr" width="40" height="40"><br>
-  <a href="README.md">English</a>
-</p>
 
 </div>
