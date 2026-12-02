@@ -55,7 +55,8 @@ $ ./target/release/sifr-query --version
 sifr-query 0.1.0
 ```
 
-The binary is `./target/release/sifr-query`. To put it on `PATH`:
+The binary is `./target/release/sifr-query`. To install it into Cargo's bin
+directory, normally `~/.cargo/bin`:
 
 ```sh
 cargo install --path . --locked

@@ -51,7 +51,8 @@ $ ./target/release/sifr-query --version
 sifr-query 0.1.0
 ```
 
-الملف التنفيذي هو `./target/release/sifr-query`. ولإضافته إلى `PATH`:
+الملف التنفيذي هو `./target/release/sifr-query`. ولتثبيته في مجلد أوامر Cargo،
+وعادةً `~/.cargo/bin`:
 
 ```sh
 cargo install --path . --locked
