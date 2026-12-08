@@ -1,5 +1,7 @@
 # Architecture
 
+**English** | [العربية](ar/architecture.md)
+
 `rowscan` is a single-pass CSV query engine. The binary reads one record at a
 time, pushes it through a short pipeline of stages, and writes rows as soon as a
 stage produces them. Grouping and top-N buffer only the result they must retain.

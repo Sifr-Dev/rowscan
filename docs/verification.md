@@ -1,5 +1,7 @@
 # Verification
 
+**English** | [العربية](ar/verification.md)
+
 CI runs the formatting, Clippy, debug test, release test and documentation
 steps on each push and pull request. The fuzz job runs weekly and on manual
 dispatch. The full local checklist, including the standalone differential
