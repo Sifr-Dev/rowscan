@@ -1,5 +1,7 @@
 # Benchmarks
 
+**English** | [العربية](ar/benchmarks.md)
+
 I measure the release binary on a file that is already in the page cache, so the
 numbers describe query work rather than disk waits. Every number below comes
 from an actual run on 2 December 2026.

@@ -1,5 +1,7 @@
 # Limits
 
+**English** | [العربية](ar/limits.md)
+
 This page is the single place for the numbers that bound input, memory and
 numeric behaviour. The behavioural rules that use these limits are in
 [contract.md](contract.md).

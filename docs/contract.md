@@ -1,5 +1,7 @@
 # CSV and query contract
 
+**English** | [العربية](ar/contract.md)
+
 This is the behavioral contract for the unreleased 0.x line. It deliberately
 specifies the existing small command set; it is not SQL and does not infer types
 or normalize text.

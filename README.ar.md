@@ -250,6 +250,8 @@ python3 tests/differential.py target/release/sifr-query
 [docs/architecture.md](docs/architecture.md)، والحدود في
 [docs/limits.md](docs/limits.md).
 
+والنسخ العربية للوثائق العميقة في [`docs/ar/`](docs/ar/).
+
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/rowscan/">rowscan</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
 
 ## الترخيص
