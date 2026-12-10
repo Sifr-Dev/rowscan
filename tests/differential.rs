@@ -4,7 +4,7 @@ const SCRIPT: &str = include_str!("differential.py");
 
 #[test]
 fn python_csv_is_the_randomized_parser_and_cli_oracle() {
-    let binary = env!("CARGO_BIN_EXE_sifr-query");
+    let binary = env!("CARGO_BIN_EXE_rowscan");
     let output = Command::new("python3")
         .arg("-")
         .arg(binary)

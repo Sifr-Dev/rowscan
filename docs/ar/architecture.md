@@ -19,7 +19,7 @@
 | `tests/` | مجموعات المحلل والاستعلام وسطر الأوامر والمقارنة التفاضلية وانحدار التلغيم |
 
 سطح المكتبة هو `sifr_query::csv` و`sifr_query::query`. والملف التنفيذي هو
-`target/release/sifr-query`.
+`target/release/rowscan`.
 
 ## القارئ
 
@@ -113,14 +113,14 @@
 git clone https://github.com/Sifr-Dev/rowscan.git
 cd rowscan
 cargo build --release --locked
-./target/release/sifr-query --version
+./target/release/rowscan --version
 ```
 
 لتثبيت الملف التنفيذي في مجلد أوامر Cargo، وعادةً `~/.cargo/bin`:
 
 ```sh
 cargo install --path . --locked
-sifr-query --help
+rowscan --help
 ```
 
 ## الاختبار
@@ -133,7 +133,7 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 cargo test --locked --release --all-targets
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
-python3 tests/differential.py target/release/sifr-query
+python3 tests/differential.py target/release/rowscan
 ```
 
 لمجموعة Cargo 26 اختبارًا عبر سبعة ملفات تنفيذية. يبني `tests/cli.rs` الملف

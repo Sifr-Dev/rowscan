@@ -45,7 +45,7 @@
 ونتيجة التجميع على الملف الكبير هي الملف كاملًا، لا عينة:
 
 ```console
-$ ./target/release/sifr-query big.csv group-by plan count
+$ ./target/release/rowscan big.csv group-by plan count
 plan,count
 basic,20268158
 free,20275499
@@ -90,13 +90,13 @@ naive whole-file read raised MemoryError under a 1 GiB address-space cap
 elapsed=0.01 s peak_rss=9264 KB
 ```
 
-يشغّل `sifr-query` أربعة استعلامات على الملف كاملًا بذروة أقل من 2.5 MB. والمقارنة
+يشغّل `rowscan` أربعة استعلامات على الملف كاملًا بذروة أقل من 2.5 MB. والمقارنة
 ليست على أن Python بطيئة في CSV؛ بل على أن تجسيد الملف فئة ذاكرة مختلفة عن
 تدفّقه.
 
 ولخط أساس تدفّقي، استغرق `csv.DictReader` في Python وهو يعد العمود نفسه على
 `small.csv` وسيط 1.18 s وبحد أقصى 10.3 MB عبر ستة تشغيلات، مقابل 0.23 s و2.3 MB
-لـ `sifr-query`:
+لـ `rowscan`:
 
 ```console
 $ /usr/bin/time -f "%e s %M KB" python3 - <<'PY'
@@ -172,10 +172,10 @@ cargo build --release --locked
 python3 gen.py 19922944 small.csv
 python3 gen.py 1610612736 big.csv
 cat big.csv > /dev/null
-/usr/bin/time -f "%e s %M KB" ./target/release/sifr-query big.csv group-by plan count > /dev/null
-/usr/bin/time -f "%e s %M KB" ./target/release/sifr-query big.csv filter plan = pro select country,age > /dev/null
-/usr/bin/time -f "%e s %M KB" ./target/release/sifr-query big.csv top 10 age > /dev/null
-/usr/bin/time -f "%e s %M KB" ./target/release/sifr-query big.csv count > /dev/null
+/usr/bin/time -f "%e s %M KB" ./target/release/rowscan big.csv group-by plan count > /dev/null
+/usr/bin/time -f "%e s %M KB" ./target/release/rowscan big.csv filter plan = pro select country,age > /dev/null
+/usr/bin/time -f "%e s %M KB" ./target/release/rowscan big.csv top 10 age > /dev/null
+/usr/bin/time -f "%e s %M KB" ./target/release/rowscan big.csv count > /dev/null
 ```
 
 يكتب المولّد 20,000 صف لكل كتلة ويتوقف عند عدد البايتات المطلوب، فيعتمد عدد

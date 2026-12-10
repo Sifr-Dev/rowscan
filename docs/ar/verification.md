@@ -17,7 +17,7 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 cargo test --locked --release --all-targets
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
-python3 tests/differential.py target/release/sifr-query
+python3 tests/differential.py target/release/rowscan
 ```
 
 ## اختبارات Cargo
@@ -65,7 +65,7 @@ test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 والإدخال والخرج والخرج المتوقع.
 
 ```console
-$ python3 tests/differential.py target/release/sifr-query
+$ python3 tests/differential.py target/release/rowscan
 Python csv differential: 600 parser fixtures, 100 filter/top/group fixtures, and 150 markdown fixtures passed (seed 0x5f17c5)
 ```
 

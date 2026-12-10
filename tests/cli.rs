@@ -2,7 +2,7 @@ use std::io::Write;
 use std::process::{Command, Stdio};
 
 fn run(args: &[&str], input: &[u8]) -> std::process::Output {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_sifr-query"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_rowscan"))
         .args(args)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -40,7 +40,7 @@ fn help_and_version_exit_zero() {
 
     let version = run(&["--version"], b"");
     assert_eq!(version.status.code(), Some(0));
-    assert_eq!(version.stdout, b"sifr-query 0.1.0\n");
+    assert_eq!(version.stdout, b"rowscan 0.1.0\n");
     assert!(version.stderr.is_empty());
 }
 
@@ -192,7 +192,7 @@ fn closed_stdout_is_a_clean_success_not_a_panic() {
     let (read_fd, write_fd) = (descriptors[0], descriptors[1]);
     unsafe { libc_close(read_fd) };
     let write = unsafe { Stdio::from_raw_fd(write_fd) };
-    let mut child = Command::new(env!("CARGO_BIN_EXE_sifr-query"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_rowscan"))
         .stdin(Stdio::piped())
         .stdout(write)
         .stderr(Stdio::piped())
@@ -234,7 +234,7 @@ assert len(result.stdout.splitlines()) == 9
 print(f"bounded streaming: {rows} rows, top 8, 64 MiB address-space limit passed")
 "#;
     let output = Command::new("python3")
-        .args(["-c", script, env!("CARGO_BIN_EXE_sifr-query")])
+        .args(["-c", script, env!("CARGO_BIN_EXE_rowscan")])
         .output()
         .unwrap();
     assert!(
@@ -253,7 +253,7 @@ fn non_pipe_stdout_failures_exit_two_without_panicking() {
         .write(true)
         .open("/dev/full")
         .unwrap();
-    let output = Command::new(env!("CARGO_BIN_EXE_sifr-query"))
+    let output = Command::new(env!("CARGO_BIN_EXE_rowscan"))
         .stdin(Stdio::piped())
         .stdout(full)
         .stderr(Stdio::piped())
