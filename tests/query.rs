@@ -1,5 +1,5 @@
-use sifr_query::csv::CsvReader;
-use sifr_query::query::{run_query, Operation, QueryError};
+use rowscan::csv::CsvReader;
+use rowscan::query::{run_query, Operation, QueryError};
 use std::io::Cursor;
 
 fn run(input: &str, operations: Vec<Operation>) -> Result<String, QueryError> {

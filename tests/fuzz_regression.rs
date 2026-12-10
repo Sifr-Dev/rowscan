@@ -1,4 +1,4 @@
-use sifr_query::csv::{write_csv_row, CsvLimits, CsvReader};
+use rowscan::csv::{write_csv_row, CsvLimits, CsvReader};
 use std::io::{BufReader, Cursor};
 
 #[test]
