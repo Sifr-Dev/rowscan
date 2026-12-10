@@ -7,8 +7,8 @@
 //!             top <n> <col>             (n largest rows by col, numeric)
 //!             count
 //!   output: CSV to stdout; --markdown for a table.
-use sifr_query::csv::CsvReader;
-use sifr_query::query::{run_query, Operation, QueryError};
+use rowscan::csv::CsvReader;
+use rowscan::query::{run_query, Operation, QueryError};
 use std::ffi::OsString;
 use std::fs::File;
 use std::io::{self, BufReader, Write};

@@ -1,4 +1,4 @@
-use sifr_query::csv::{write_csv_row, CsvError, CsvLimits, CsvReader};
+use rowscan::csv::{write_csv_row, CsvError, CsvLimits, CsvReader};
 use std::io::{BufReader, Cursor};
 
 fn read_all(input: &[u8]) -> Result<Vec<Vec<String>>, CsvError> {
