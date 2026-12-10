@@ -47,23 +47,23 @@ The crate has no runtime dependencies.
 git clone https://github.com/Sifr-Dev/rowscan.git
 cd rowscan
 cargo build --release --locked
-./target/release/sifr-query --version
+./target/release/rowscan --version
 ```
 
 ```console
-$ ./target/release/sifr-query --version
-sifr-query 0.1.0
+$ ./target/release/rowscan --version
+rowscan 0.1.0
 ```
 
-The binary is `./target/release/sifr-query`. To install it into Cargo's bin
+The binary is `./target/release/rowscan`. To install it into Cargo's bin
 directory, normally `~/.cargo/bin`:
 
 ```sh
 cargo install --path . --locked
-sifr-query --help
+rowscan --help
 ```
 
-The crate and the command are both named `sifr-query`; the repository is called
+The crate and the command are both named `rowscan`; the repository is called
 rowscan.
 
 ## Quick start
@@ -81,7 +81,7 @@ id,country,plan,age
 A filter keeps whole rows and preserves the header:
 
 ```console
-$ ./target/release/sifr-query data.csv filter country = ke
+$ ./target/release/rowscan data.csv filter country = ke
 id,country,plan,age
 1,ke,pro,30
 2,ke,basic,41
@@ -90,7 +90,7 @@ id,country,plan,age
 A group-by replaces the row with one key and one aggregate, sorted by key:
 
 ```console
-$ ./target/release/sifr-query data.csv group-by plan count
+$ ./target/release/rowscan data.csv group-by plan count
 plan,count
 basic,2
 pro,2
@@ -99,7 +99,7 @@ pro,2
 `top` sorts by a numeric column and keeps input order for ties:
 
 ```console
-$ ./target/release/sifr-query data.csv top 2 age
+$ ./target/release/rowscan data.csv top 2 age
 id,country,plan,age
 4,ug,basic,52
 2,ke,basic,41
@@ -109,19 +109,19 @@ Stages run left to right. A select after a filter sees only the columns it
 names, and `count` ends the pipeline:
 
 ```console
-$ ./target/release/sifr-query data.csv filter plan = pro select country,age
+$ ./target/release/rowscan data.csv filter plan = pro select country,age
 country,age
 ke,30
 ug,25
 
-$ cat data.csv | ./target/release/sifr-query count
+$ cat data.csv | ./target/release/rowscan count
 4
 ```
 
 Add `--markdown` anywhere for a table instead of CSV:
 
 ```console
-$ ./target/release/sifr-query data.csv filter country = ke group-by plan count --markdown
+$ ./target/release/rowscan data.csv filter country = ke group-by plan count --markdown
 | plan | count |
 | --- | --- |
 | basic | 1 |
@@ -131,7 +131,7 @@ $ ./target/release/sifr-query data.csv filter country = ke group-by plan count -
 ## Query grammar
 
 ```text
-sifr-query [FILE|-] [STAGE]... [--markdown]
+rowscan [FILE|-] [STAGE]... [--markdown]
 
 STAGE := filter COLUMN OP VALUE
        | select COLUMN[,COLUMN]...
@@ -217,7 +217,7 @@ Throughput is 4.3 to 5.3 million rows per second. The same binary stays under
 claim this project exists to make. As a check, a Python program that tries to
 materialize every row of the 1.50 GiB file under a 1 GiB address-space limit
 holds 3,503,158 of the 81,100,000 rows before it raises `MemoryError`.
-`sifr-query` completes the file in under 2.5 MB.
+`rowscan` completes the file in under 2.5 MB.
 
 Hardware, the generator, the naive-reader comparison and the exact commands are
 in [docs/benchmarks.md](docs/benchmarks.md).
@@ -248,7 +248,7 @@ cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 cargo test --locked --release --all-targets
-python3 tests/differential.py target/release/sifr-query
+python3 tests/differential.py target/release/rowscan
 ```
 
 26 Cargo tests, a randomized comparison against Python's `csv` module (600

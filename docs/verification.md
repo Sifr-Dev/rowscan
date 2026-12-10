@@ -16,7 +16,7 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 cargo test --locked --release --all-targets
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
-python3 tests/differential.py target/release/sifr-query
+python3 tests/differential.py target/release/rowscan
 ```
 
 ## Cargo tests
@@ -65,7 +65,7 @@ fixtures. The seed is fixed. A failure prints the fixture label, the input, the
 output and the expected output.
 
 ```console
-$ python3 tests/differential.py target/release/sifr-query
+$ python3 tests/differential.py target/release/rowscan
 Python csv differential: 600 parser fixtures, 100 filter/top/group fixtures, and 150 markdown fixtures passed (seed 0x5f17c5)
 ```
 

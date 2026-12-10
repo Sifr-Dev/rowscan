@@ -43,23 +43,23 @@
 git clone https://github.com/Sifr-Dev/rowscan.git
 cd rowscan
 cargo build --release --locked
-./target/release/sifr-query --version
+./target/release/rowscan --version
 ```
 
 ```console
-$ ./target/release/sifr-query --version
-sifr-query 0.1.0
+$ ./target/release/rowscan --version
+rowscan 0.1.0
 ```
 
-الملف التنفيذي هو `./target/release/sifr-query`. ولتثبيته في مجلد أوامر Cargo،
+الملف التنفيذي هو `./target/release/rowscan`. ولتثبيته في مجلد أوامر Cargo،
 وعادةً `~/.cargo/bin`:
 
 ```sh
 cargo install --path . --locked
-sifr-query --help
+rowscan --help
 ```
 
-اسم الحزمة والأمر `sifr-query`، واسم المستودع rowscan.
+اسم الحزمة والأمر `rowscan`، واسم المستودع rowscan.
 
 ## البدء السريع
 
@@ -76,7 +76,7 @@ id,country,plan,age
 الترشيح يحتفظ بالصفوف كاملة ويحافظ على الترويسة:
 
 ```console
-$ ./target/release/sifr-query data.csv filter country = ke
+$ ./target/release/rowscan data.csv filter country = ke
 id,country,plan,age
 1,ke,pro,30
 2,ke,basic,41
@@ -85,7 +85,7 @@ id,country,plan,age
 التجميع يستبدل الصف بمفتاح واحد ودالة واحدة، مرتّبين بالمفتاح:
 
 ```console
-$ ./target/release/sifr-query data.csv group-by plan count
+$ ./target/release/rowscan data.csv group-by plan count
 plan,count
 basic,2
 pro,2
@@ -94,7 +94,7 @@ pro,2
 `top` يرتّب بعمود رقمي، وعند التعادل يحفظ ترتيب الإدخال:
 
 ```console
-$ ./target/release/sifr-query data.csv top 2 age
+$ ./target/release/rowscan data.csv top 2 age
 id,country,plan,age
 4,ug,basic,52
 2,ke,basic,41
@@ -104,19 +104,19 @@ id,country,plan,age
 الأعمدة المذكورة، و`count` تنهي السلسلة:
 
 ```console
-$ ./target/release/sifr-query data.csv filter plan = pro select country,age
+$ ./target/release/rowscan data.csv filter plan = pro select country,age
 country,age
 ke,30
 ug,25
 
-$ cat data.csv | ./target/release/sifr-query count
+$ cat data.csv | ./target/release/rowscan count
 4
 ```
 
 أضف `--markdown` في أي موضع للحصول على جدول بدل CSV:
 
 ```console
-$ ./target/release/sifr-query data.csv filter country = ke group-by plan count --markdown
+$ ./target/release/rowscan data.csv filter country = ke group-by plan count --markdown
 | plan | count |
 | --- | --- |
 | basic | 1 |
@@ -126,7 +126,7 @@ $ ./target/release/sifr-query data.csv filter country = ke group-by plan count -
 ## قواعد الاستعلام
 
 ```text
-sifr-query [FILE|-] [STAGE]... [--markdown]
+rowscan [FILE|-] [STAGE]... [--markdown]
 
 STAGE := filter COLUMN OP VALUE
        | select COLUMN[,COLUMN]...
@@ -209,7 +209,7 @@ AGG := count | sum | avg | min | max
 ميبيبايت من الذاكرة القصوى على ملف 19.2 ميبيبايت وعلى ملف 1.50 جيبيبايت، وهذا هو
 الادعاء الذي يقوم عليه المشروع. وللتحقق، برنامج Python يحاول تحميل كل صفوف ملف
 1.50 جيبيبايت تحت سقف 1 جيبيبايت لعنوان الذاكرة يحتفظ بـ3,503,158 صفًا من أصل
-81,100,000 قبل أن يرفع `MemoryError`. ويكمل `sifr-query` الملف نفسه تحت 2.5
+81,100,000 قبل أن يرفع `MemoryError`. ويكمل `rowscan` الملف نفسه تحت 2.5
 ميبيبايت.
 
 العتاد ومولّد البيانات ومقارنة القارئ الساذج والأوامر الدقيقة في
@@ -239,7 +239,7 @@ cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 cargo test --locked --release --all-targets
-python3 tests/differential.py target/release/sifr-query
+python3 tests/differential.py target/release/rowscan
 ```
 
 26 اختبار Cargo، ومقارنة عشوائية مع وحدة `csv` في Python (600 حالة محلّل، و100

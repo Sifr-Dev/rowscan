@@ -17,7 +17,7 @@ The crate has no third-party dependencies.
 | `tests/` | Parser, query, CLI, differential and fuzz-regression suites |
 
 The library surface is `sifr_query::csv` and `sifr_query::query`. The binary is
-`target/release/sifr-query`.
+`target/release/rowscan`.
 
 ## Reader
 
@@ -119,14 +119,14 @@ the differential oracle; neither needs third-party Python packages.
 git clone https://github.com/Sifr-Dev/rowscan.git
 cd rowscan
 cargo build --release --locked
-./target/release/sifr-query --version
+./target/release/rowscan --version
 ```
 
 To install the binary into Cargo's bin directory, normally `~/.cargo/bin`:
 
 ```sh
 cargo install --path . --locked
-sifr-query --help
+rowscan --help
 ```
 
 ## Testing
@@ -139,7 +139,7 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 cargo test --locked --release --all-targets
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --no-deps
-python3 tests/differential.py target/release/sifr-query
+python3 tests/differential.py target/release/rowscan
 ```
 
 The Cargo suite has 26 tests across seven binaries. `tests/cli.rs` builds the

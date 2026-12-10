@@ -1,6 +1,6 @@
-//! sifr-query: zero-dependency streaming CSV query tool.
+//! rowscan: zero-dependency streaming CSV query tool.
 //!
-//!   sifr-query [file.csv] [COMMAND]...
+//!   rowscan [file.csv] [COMMAND]...
 //!   commands: filter <col> <op> <val>   (ops: =, !=, >, >=, <, <=, contains)
 //!             select <col>[,col]...
 //!             group-by <col> <agg>      (count, sum, avg, min, max)
@@ -14,10 +14,10 @@ use std::fs::File;
 use std::io::{self, BufReader, Write};
 use std::path::PathBuf;
 
-const USAGE: &str = "usage: sifr-query [file.csv|-] [filter col op val] [select cols] [group-by col agg] [top n col] [count] [--markdown]";
+const USAGE: &str = "usage: rowscan [file.csv|-] [filter col op val] [select cols] [group-by col agg] [top n col] [count] [--markdown]";
 
 const HELP: &str = "\
-usage: sifr-query [file.csv|-] [STAGE]... [--markdown]
+usage: rowscan [file.csv|-] [STAGE]... [--markdown]
 
 Reads CSV from a file, or from stdin when the file is omitted or '-'.
 Stages run left to right and act on the rows that reach them.
@@ -163,14 +163,14 @@ fn main() {
                 print!("{HELP}");
                 Ok(())
             } else if config.version {
-                println!("sifr-query {}", env!("CARGO_PKG_VERSION"));
+                println!("rowscan {}", env!("CARGO_PKG_VERSION"));
                 Ok(())
             } else {
                 execute(config)
             }
         });
     if let Err(error) = result {
-        let _ = writeln!(io::stderr().lock(), "sifr-query: {error}");
+        let _ = writeln!(io::stderr().lock(), "rowscan: {error}");
         std::process::exit(2);
     }
 }

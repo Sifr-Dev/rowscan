@@ -43,7 +43,7 @@ ten rows. Input size does not enter the memory calculation.
 The big group-by result is the complete file, not a sample:
 
 ```console
-$ ./target/release/sifr-query big.csv group-by plan count
+$ ./target/release/rowscan big.csv group-by plan count
 plan,count
 basic,20268158
 free,20275499
@@ -88,13 +88,13 @@ naive whole-file read raised MemoryError under a 1 GiB address-space cap
 elapsed=0.01 s peak_rss=9264 KB
 ```
 
-`sifr-query` runs four queries over the whole file with a peak under 2.5 MB.
+`rowscan` runs four queries over the whole file with a peak under 2.5 MB.
 The comparison is not that Python is slow at CSV; it is that materializing the
 file is a different memory class from streaming it.
 
 For a streaming baseline, Python's `csv.DictReader` counting the same column on
 `small.csv` took a median 1.18 s and at most 10.3 MB across six runs, against
-0.23 s and 2.3 MB for `sifr-query`:
+0.23 s and 2.3 MB for `rowscan`:
 
 ```console
 $ /usr/bin/time -f "%e s %M KB" python3 - <<'PY'
@@ -171,10 +171,10 @@ cargo build --release --locked
 python3 gen.py 19922944 small.csv
 python3 gen.py 1610612736 big.csv
 cat big.csv > /dev/null
-/usr/bin/time -f "%e s %M KB" ./target/release/sifr-query big.csv group-by plan count > /dev/null
-/usr/bin/time -f "%e s %M KB" ./target/release/sifr-query big.csv filter plan = pro select country,age > /dev/null
-/usr/bin/time -f "%e s %M KB" ./target/release/sifr-query big.csv top 10 age > /dev/null
-/usr/bin/time -f "%e s %M KB" ./target/release/sifr-query big.csv count > /dev/null
+/usr/bin/time -f "%e s %M KB" ./target/release/rowscan big.csv group-by plan count > /dev/null
+/usr/bin/time -f "%e s %M KB" ./target/release/rowscan big.csv filter plan = pro select country,age > /dev/null
+/usr/bin/time -f "%e s %M KB" ./target/release/rowscan big.csv top 10 age > /dev/null
+/usr/bin/time -f "%e s %M KB" ./target/release/rowscan big.csv count > /dev/null
 ```
 
 The generator writes 20,000 rows per block and stops at the requested byte

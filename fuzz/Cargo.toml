@@ -1,5 +1,5 @@
 [package]
-name = "sifr-query-fuzz"
+name = "rowscan-fuzz"
 version = "0.0.0"
 edition = "2021"
 publish = false
@@ -9,7 +9,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "^0.4.10"
-sifr-query = { path = ".." }
+rowscan = { path = ".." }
 
 [[bin]]
 name = "csv_parser"

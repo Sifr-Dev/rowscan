@@ -49,7 +49,7 @@ streamed before a late error is not retracted. Closed stdout (EPIPE, as with
 Stages run left to right; header resolution also follows that order. `count`
 must be last and may occur once. `--markdown` may occur anywhere. `-h` or
 `--help` prints usage to stdout and exits 0; `-V` or `--version` prints
-`sifr-query <version>` to stdout and exits 0. Both flags short-circuit before
+`rowscan <version>` to stdout and exits 0. Both flags short-circuit before
 any input is read.
 
 - `filter col = value` and `!=` compare as finite `f64` values when both sides
