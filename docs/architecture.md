@@ -38,7 +38,6 @@ Line numbers advance on CR, LF and CRLF, counting a CRLF pair once. The reader
 tracks `skip_lf` so the LF of a CRLF is not treated as a second record
 terminator. Field and record limits are checked as bytes arrive, so a malformed
 file cannot force unbounded allocation. The exact limits are in
-[limits.md](limits.md).
 
 `write_csv_row` applies the inverse rules. It quotes a field when it contains a
 comma, quote, CR or LF, doubles embedded quotes, and writes LF as the record

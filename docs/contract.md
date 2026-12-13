@@ -36,7 +36,6 @@ includes quote and delimiter bytes but excludes the record terminator. Limits
 are intentionally fixed in the CLI. Library callers can select explicit limits.
 Exceeding one is an error; the parser never switches to an unbounded buffer.
 The full list of numeric, memory and structural limits is in
-[limits.md](limits.md).
 
 Malformed CSV, invalid UTF-8, invalid arguments, unknown columns/operators,
 structural mismatches, numeric errors, and file/I/O errors produce a diagnostic
@@ -93,7 +92,7 @@ order; `O(g)` memory for `g` distinct groups is unavoidable in this design.
 Consequently the process is **not constant-memory** for high-cardinality groups
 or a user-selected huge `n`; those sizes and normal allocator overhead must fit
 in available memory. A malformed huge field cannot force unlimited allocation.
-Measured memory and the per-stage table are in [limits.md](limits.md).
+Measured memory and the per-stage table are in .
 
 The streaming test drives 250,000 rows through filter/top under a hard 64 MiB
 address-space limit. This is a regression bound for that pipeline, not a promise

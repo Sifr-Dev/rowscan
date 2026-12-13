@@ -183,20 +183,6 @@ It rejects, with exit status 2 and a message on stderr:
 A byte-order mark is data in the first header field, not an encoding marker.
 There are no delimiter or encoding options.
 
-## Limits
-
-| Limit | Value |
-|---|---|
-| Field | 1 MiB |
-| Logical record | 16 MiB |
-| Columns | 16,384 |
-| Numbers | Finite 64-bit floats, exact integers only to 2^53 |
-| Groups | One entry per distinct key, bounded by available memory |
-| `top N` | N rows, bounded by available memory |
-
-The input file itself has no size limit. The full list, including numeric
-overflow and exit statuses, is in [docs/limits.md](docs/limits.md).
-
 ## Performance
 
 Measured on the release build with the file already in the page cache. The
@@ -222,25 +208,6 @@ holds 3,503,158 of the 81,100,000 rows before it raises `MemoryError`.
 Hardware, the generator, the naive-reader comparison and the exact commands are
 in [docs/benchmarks.md](docs/benchmarks.md).
 
-## What it does not do
-
-- No joins, subqueries, SQL, expressions, or multiple input files.
-- No nested or repeated types. Every field is a string until a numeric stage
-  parses it.
-- No schema inference, type coercion, date parsing, or text normalization.
-- No full-row sort. `top` is the only ordering stage and it sorts numeric values
-  from one column.
-- No `median`, `stddev`, percentile, limit or offset stages.
-- No delimiter, quote, comment or encoding options. Input is comma-separated
-  UTF-8.
-- No headerless input. The first record is always the header.
-- No parallel execution. One file is scanned once, in one thread.
-- Numbers are finite 64-bit floats. Integers above 2^53 lose precision.
-- Memory grows with the number of distinct groups and with N in `top`, not with
-  input rows.
-- Version 0.x: the command line and the output contract may change between minor
-  versions; patch versions only fix defects.
-
 ## Testing
 
 ```sh
@@ -257,7 +224,6 @@ parser fixtures, 100 filter/top/group fixtures and 150 Markdown fixtures), a
 inputs. The record is in [docs/verification.md](docs/verification.md); the input
 rules are in [docs/contract.md](docs/contract.md), the design in
 [docs/architecture.md](docs/architecture.md), and the limits in
-[docs/limits.md](docs/limits.md).
 
 Arabic editions of the deep documents are in [`docs/ar/`](docs/ar/).
 

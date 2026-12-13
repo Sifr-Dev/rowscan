@@ -113,15 +113,6 @@ This is a comparison with the Python standard library, not with a dataframe
 package. Python's `csv` module is a streaming reader, so the timing gap is the
 cost of `DictReader` dictionaries, string keys and interpreted loops.
 
-## Limits of these numbers
-
-Memory is bounded only for the stages that do not buffer. `group-by` keeps one
-state per distinct key, so a column with millions of distinct values uses
-millions of entries. `top N` keeps N rows, so a large N costs memory in
-proportion to N. Both cases are covered in [limits.md](limits.md). The
-`filter`, `select` and `count` results above are the constant-memory case; the
-`group-by` result uses four groups and the `top` result uses ten rows.
-
 ## Reproduce
 
 Generate the inputs with this script, saved as `gen.py`:
