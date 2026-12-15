@@ -2,7 +2,7 @@
 
 # rowscan
 
-<p align="center"><img src="assets/brand/product.svg" alt="rowscan" width="64" height="64"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Sifr-Dev/rowscan/main/.github/banner.svg" alt="rowscan" width="72" height="72"></p>
 
 ```text
 ████   ███  █   █  ████  ████  ███  █   █
